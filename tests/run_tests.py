@@ -698,6 +698,15 @@ class PygeometaTest(unittest.TestCase):
             self.assertTrue('dates' in mcf_dict['metadata'])
             self.assertTrue('creation' in mcf_dict['metadata']['dates'])
 
+    def test_yaml_load(self):
+        """Test pygeometa.core.yaml_load"""
+
+        mcf = read_mcf(get_abspath('./sample-env-vars.mcf.yml'))
+        self.assertIsInstance(mcf, dict, 'Expected dict')
+
+        self.assertEqual(mcf['metadata']['identifier'], 'my identifier')
+        self.assertEqual(mcf['metadata']['_shell'], '/bin/zsh')
+
 
 def get_abspath(filepath):
     """helper function absolute file access"""
