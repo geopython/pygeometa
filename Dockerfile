@@ -54,7 +54,12 @@ WORKDIR /app
 COPY ./ /app
 
 RUN python3.14 -m venv /venv && \
-    /venv/bin/pip3 install .
+    /venv/bin/pip install --no-cache-dir . && \
+    /venv/bin/pip install --no-cache-dir --upgrade \
+        "msgpack>=1.2.3" \
+        "setuptools>=78.1.1" \
+        "urllib3>=2.8.0" && \
+    /venv/bin/pip check
 
 USER pygeometa
 
