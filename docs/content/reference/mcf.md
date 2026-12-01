@@ -68,6 +68,14 @@ metadata:
     parentidentifier: ${COLLECTION_ID}
 ```
 
+When an environmental variable is not found, defaults can be specified as follows:
+
+```yaml
+metadata:
+    identifier: 3f342f64-9348-11df-ba6a-0014c2c00eab
+    parentidentifier: ${COLLECTION_ID:-my collection}
+```
+
 ## Multilingual support
 
 pygeometa supports default and alternate languages in ISO metadata.
