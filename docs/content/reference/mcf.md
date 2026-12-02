@@ -68,7 +68,7 @@ metadata:
     parentidentifier: ${COLLECTION_ID}
 ```
 
-When an environmental variable is not found, defaults can be specified as follows:
+When an environment variable is not found, defaults can be specified as follows:
 
 ```yaml
 metadata:
