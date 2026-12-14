@@ -485,7 +485,7 @@ def id2url(scheme: str, id_: str) -> str:
     return None
 
 
-def process_dist(instances_: list) -> dict | None:
+def process_dist(instances_: list) -> Union[dict, None]:
     """
     Extract instances with PDF URLs
 

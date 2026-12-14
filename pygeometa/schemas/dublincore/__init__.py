@@ -46,6 +46,7 @@
 import ast
 import logging
 import os
+from typing import Union
 
 from lxml import etree
 from owslib.catalogue.csw2 import CswRecord
@@ -147,7 +148,7 @@ class DublinCoreOutputSchema(BaseOutputSchema):
 
         return mcf
 
-    def write(self, mcf: dict, stringify: str = True) -> dict | str:
+    def write(self, mcf: dict, stringify: str = True) -> Union[dict, str]:
         raise NotImplementedError
 
 
