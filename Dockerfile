@@ -58,7 +58,7 @@ COPY ./ /app
 
 RUN apt-get update -y && \
     apt-get upgrade -y && \
-    apt-get install -y ${DEBIAN_PACKAGES} && \
+    apt-get install -y --no-install-recommends ${DEBIAN_PACKAGES} && \
     python3.14 -m venv /venv && \
     cd /app && \
     /venv/bin/pip3 install . && \
