@@ -179,6 +179,12 @@ class PygeometaTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.assertIsInstance(normalize_datestring(None), str)
 
+        self.assertEqual(normalize_datestring(datetime.date(1850, 5, 1)),
+                         '1850-05-01')
+        self.assertEqual(
+            normalize_datestring(datetime.datetime(1850, 5, 1, 12, 30)),
+            '1850-05-01T12:30:00Z')
+
     def test_prune_distribution_formats(self):
         """Test deriving unique distribution formats"""
 
