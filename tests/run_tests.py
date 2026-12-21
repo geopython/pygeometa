@@ -513,6 +513,26 @@ class PygeometaTest(unittest.TestCase):
                 'title in English',
                 'Expected specific title')
 
+    def test_openaire_html_encoded_urls(self):
+        """test openaire import decodes html entities in urls"""
+
+        with open(get_abspath('openaire.json')) as fh:
+            md = json.load(fh)
+
+        encoded = 'https://example.org/get?a=1&amp;b=2&amp;file=x.pdf'
+        decoded = 'https://example.org/get?a=1&b=2&file=x.pdf'
+
+        for instance in md['results'][0]['instances']:
+            instance['urls'] = [encoded]
+
+        mcf = import_metadata('openaire', json.dumps(md))
+
+        self.assertEqual(mcf['metadata']['dataseturi'], decoded,
+                         'Expected decoded dataset uri')
+
+        urls = [d['url'] for d in mcf['distribution'].values()]
+        self.assertEqual(urls, [decoded], 'Expected decoded distribution url')
+
     def test_empty_extents(self):
         # do not fail on empty elements
         schema = ISO19139OutputSchema()

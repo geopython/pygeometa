@@ -45,6 +45,7 @@
 #
 # =================================================================
 
+import html
 import json
 import logging
 import os
@@ -153,7 +154,8 @@ class OpenAIREOutputSchema(BaseOutputSchema):
         if main_instance_ is not None:
             urls = main_instance_.get('urls')
             if urls:
-                mcf['metadata']['dataseturi'] = next(iter(urls), '')
+                mcf['metadata']['dataseturi'] = html.unescape(
+                    next(iter(urls), ''))
 
         # mcf: identification
         language_ = (metadata_.get('language') or {}).get('code')
@@ -517,7 +519,7 @@ def process_dist(instances_: list) -> dict | None:
             instance_uuid = str(uuid.uuid4())
             result_dict[instance_uuid] = {
                 'type': type_,
-                'url': pdf_url
+                'url': html.unescape(pdf_url)
             }
 
     # Return None if no results, otherwise return the dict
