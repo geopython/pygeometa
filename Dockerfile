@@ -43,20 +43,32 @@
 #
 # =================================================================
 
-FROM python:3.14-slim
+FROM ubuntu:resolute
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
-
-RUN useradd -m pygeometa
+ENV TZ="Etc/UTC"
+ENV DEBIAN_FRONTEND="noninteractive"
 
 WORKDIR /app
 COPY ./ /app
 
-RUN python3.14 -m venv --system-site-packages /venv && \
-    /venv/bin/pip3 install .
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get install --no-install-recommends python3-venv -y && \
+    python3.14 -m venv /venv && \
+    /venv/bin/pip3 install . && \
+    # cleanup
+    apt-get purge -y linux-libc-dev && \
+    apt autoremove -y && \
+    rm -f /usr/bin/pebble && \
+    apt-get -q clean && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN useradd -u 1001 -g 0 pygeometa && \
+    chgrp -R 0 /app && \
+    chmod -R g=u /app
+
+USER 1001
 
 USER pygeometa
-
 
 ENTRYPOINT ["/venv/bin/pygeometa"]
